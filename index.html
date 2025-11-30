@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4M2 - أسطورة الدراسة والذكاء</title>
+  <meta name="description" content="موقع 4م 2 - أقوى منصة عربية للدراسة والترفيه مع الذكاء الاصطناعي">
+  <link rel="icon" href="https://i.imgur.com/9X2kZ8P.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader">
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <span>جاري تحميل 4M2...</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <h1><span>4</span>M<span>2</span></h1>
+      </div>
+      <nav class="nav">
+        <a href="#" onclick="showTab('home')" class="active">الرئيسية</a>
+        <a href="#" onclick="showTab('feed')">المنشورات</a>
+        <a href="#" onclick="showTab('videos')">الفيديوهات</a>
+        <a href="#" onclick="showTab('profile')" id="profileTab" style="display:none">الملف الشخصي</a>
+      </nav>
+      <div class="user-area" id="userArea" style="display:none">
+        <span id="usernameDisplay"></span>
+        <button onclick="logout()" class="btn-logout">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>أفضل قنوات اليوتيوب للتعلم</h3>
+    <div class="channels">
+      <div class="channel-card" data-url="https://youtube.com/c/ElzeroWebSchool">
+        <i class="fab fa-youtube"></i>
+        <div>
+          <h4>Elzero Web School</h4>
+          <p>أفضل مدرس ويب عربي</p>
+        </div>
+      </div>
+      <div class="channel-card" data-url="https://youtube.com/c/TheNewBaghdad">
+        <i class="fab fa-youtube"></i>
+        <div>
+          <h4>TheNewBaghdad</h4>
+          <p>برمجة ممتعة وسهلة</p>
+        </div>
+      </div>
+      <div class="channel-card" data-url="https://youtube.com/@programming-school">
+        <i class="fab fa-youtube"></i>
+        <div>
+          <h4>Programming School</h4>
+          <p>كل لغات البرمجة</p>
+        </div>
+      </div>
+      <div class="channel-card" data-url="https://youtube.com/c/freeCodeCamp">
+        <i class="fab fa-youtube"></i>
+        <div>
+          <h4>freeCodeCamp</h4>
+          <p>دروس مجانية عالمية</p>
+        </div>
+      </div>
+      <div class="channel-card" data-url="https://youtube.com/c/TraversyMedia">
+        <i class="fab fa-youtube"></i>
+        <div>
+          <h4>Traversy Media</h4>
+          <p>احتراف التطوير</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Home Tab -->
+    <section id="home" class="tab active">
+      <div class="hero">
+        <h1 class="gradient-text">مرحباً في موقع <span>4م 2</span> للدراسة</h1>
+        <p>المكان الأسطوري اللي بيجمع العلم والترفيه والذكاء الاصطناعي في مكان واحد</p>
+        <div class="stats">
+          <div><span id="totalPosts">0</span><br>منشور</div>
+          <div><span id="totalUsers">0</span><br>مستخدم</div>
+          <div><span id="totalVideos">0</span><br>فيديو</div>
+        </div>
+      </div>
+
+      <div class="auth-card" id="authCard">
+        <h2>انضم للأساطير</h2>
+        <input type="text" id="loginUsername" placeholder="اسم المستخدم" />
+        <input type="password" id="loginPassword" placeholder="كلمة السر" />
+        <div class="auth-buttons">
+          <button onclick="login()">تسجيل الدخول</button>
+          <button onclick="register()">إنشاء حساب</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feed Tab -->
+    <section id="feed" class="tab">
+      <div class="upload-section" id="uploadSection" style="display:none">
+        <div class="upload-card">
+          <h3>انشر منشورك الأسطوري</h3>
+          <input type="text" id="postTitle" placeholder="عنوان المنشور..." />
+          <textarea id="postDesc" placeholder="اكتب وصف (اختياري)..."></textarea>
+          <div class="file-upload">
+            <input type="file" id="postFile" accept="image/*,video/*" />
+            <label for="postFile">اختر صورة أو فيديو</label>
+          </div>
+          <button onclick="uploadPost()" class="btn-primary">نشر الآن</button>
+        </div>
+      </div>
+      <div id="postsContainer" class="posts-grid"></div>
+    </section>
+
+    <!-- Videos Tab -->
+    <section id="videos" class="tab">
+      <h2 class="section-title">آخر الفيديوهات التعليمية</h2>
+      <div id="videosContainer" class="posts-grid"></div>
+    </section>
+
+    <!-- Profile Tab -->
+    <section id="profile" class="tab">
+      <div class="profile-header">
+        <div class="avatar">م</div>
+        <h2 id="profileName"></h2>
+        <p id="joinDate"></p>
+      </div>
+      <div class="profile-stats">
+        <div>منشورات: <span id="userPostsCount">0</span></div>
+        <div>تعليقات: <span id="userCommentsCount">0</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- AI Chat Floating Button -->
+  <div class="ai-fab" onclick="toggleAI()">
+    <i class="fas fa-robot"></i>
+  </div>
+
+  <!-- AI Chat Window -->
+  <div class="ai-chat" id="aiChat">
+    <div class="ai-header">
+      <h3>غروك - الذكاء الاصطناعي</h3>
+      <button onclick="toggleAI()" class="close-btn">×</button>
+    </div>
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-input-area">
+      <input type="text" id="aiInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key==='Enter') sendMessage()" />
+      <button onclick="sendMessage()">إرسال</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
